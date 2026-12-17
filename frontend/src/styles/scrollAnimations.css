@@ -1,0 +1,343 @@
+/* ==========================================================================
+   GIVE LAURELS FOUNDATION OF INDIA — GLOBAL DESIGN TOKENS, SCROLL ANIMATIONS
+   & ACCESSIBLE MICRO-INTERACTIONS
+   ========================================================================== */
+
+:root {
+  --glf-royal: #2563eb;
+  --glf-navy: #082b59;
+  --glf-blue-secondary: #0b4db8;
+  --glf-light-blue: #eaf3ff;
+  --glf-soft-bg: #f7faff;
+  --glf-white: #ffffff;
+  --glf-gold: #facc15;
+  --glf-text-dark: #172b4d;
+  --glf-text-muted: #64748b;
+  --glf-border: #dce7f5;
+}
+
+/* Accessible keyboard focus states across the entire site */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2.5px solid var(--glf-royal) !important;
+  outline-offset: 2px !important;
+}
+
+/* Announcement bar pause-on-hover and manual pause control */
+.exam-alert-ticker-wrapper:hover .exam-marquee-strip,
+.exam-marquee-strip.paused {
+  animation-play-state: paused !important;
+}
+
+/* Prevent slide-in animations from ever causing horizontal overflow */
+html,
+body {
+  overflow-x: clip;
+}
+
+section,
+footer.glf-footer {
+  overflow-x: clip;
+}
+
+/* ===== 1. TOP SCROLL PROGRESS BAR (ROYAL BLUE -> ELECTRIC BLUE -> GOLD) ===== */
+.glf-scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3.5px;
+  z-index: 99998;
+  background: rgba(8, 43, 89, 0.08);
+  pointer-events: none;
+}
+
+.glf-scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #0b4db8 0%, #2563eb 62%, #f5b82e 100%);
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.45);
+  will-change: transform;
+}
+
+/* ===== 2. FLOATING BACK-TO-TOP BUTTON ===== */
+.glf-back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 92px;
+  z-index: 9990;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(245, 184, 46, 0.8);
+  background: linear-gradient(135deg, #0b4db8 0%, #082b59 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(8, 43, 89, 0.32);
+  opacity: 0;
+  transform: translateY(16px) scale(0.9);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.glf-back-to-top.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.glf-back-to-top:hover {
+  transform: translateY(-3px) scale(1.06);
+  background: linear-gradient(135deg, #2563eb 0%, #0b4db8 100%);
+  box-shadow: 0 14px 30px rgba(11, 77, 184, 0.42), 0 0 0 3px rgba(245, 184, 46, 0.22);
+}
+
+.glf-back-to-top:active {
+  transform: translateY(0) scale(0.96);
+}
+
+@media (max-width: 768px) {
+  .glf-back-to-top {
+    right: 16px;
+    bottom: 84px;
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+}
+
+/* ===== 3. CORE SCROLL REVEAL PRIMITIVES (PURE BOTTOM-TO-TOP ONE-BY-ONE MOTION) ===== */
+.glf-reveal {
+  opacity: 0;
+  transform: translate3d(0, 48px, 0);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.glf-reveal.glf-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/* ===== 4. HEADER / NAVBAR SCROLL & HOVER POLISH ===== */
+#navbar {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease !important;
+}
+
+#navbar.scrolled {
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  box-shadow: 0 8px 28px rgba(8, 43, 89, 0.1) !important;
+}
+
+#navbar .nav-logo {
+  animation: glfLogoFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes glfLogoFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 992px) {
+  #navbar .nav-menu li a {
+    position: relative;
+  }
+
+  #navbar .nav-menu li a::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 2px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #0b4db8, #f5b82e);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #navbar .nav-menu li a:hover::after,
+  #navbar .nav-menu li a.nav-link-active::after {
+    transform: scaleX(1);
+  }
+}
+
+#navbar .nav-cta-btn {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease !important;
+}
+
+#navbar .nav-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(11, 77, 184, 0.34) !important;
+}
+
+#navbar .nav-cta-btn i {
+  transition: transform 0.24s ease;
+}
+
+#navbar .nav-cta-btn:hover i {
+  transform: translateX(3px);
+}
+
+/* ===== 5. HERO ENTRANCE & SUBTLE FLOATING MOTION ===== */
+#hero .hero-fade-up {
+  animation: glfHeroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes glfHeroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes glfFloatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.glf-float-gentle {
+  animation: glfFloatGentle 5.5s ease-in-out infinite;
+}
+
+/* ===== 6. CARD, ILLUSTRATION & BUTTON MICRO-INTERACTIONS ===== */
+.glf-card-interactive.glf-revealed {
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.glf-card-interactive.glf-revealed:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 44px rgba(8, 43, 89, 0.14), 0 6px 16px rgba(11, 77, 184, 0.08) !important;
+}
+
+.glf-card-interactive img {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glf-card-interactive:hover img {
+  transform: scale(1.045);
+}
+
+/* Keep small bullet icons and logos crisp without excessive zoom */
+#mission .glf-card-interactive:hover img[src*="mv_0"],
+#mission .glf-card-interactive:hover img[src*="mv_1"],
+#our-examination .glf-card-interactive:hover img[src="/LOGO.png"] {
+  transform: scale(1.06);
+}
+
+/* Subtle CTA button hover polish inside sections */
+section a[href]:not(.nav-logo),
+section button[type="submit"],
+section button[type="button"] {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+section button[type="submit"]:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(11, 77, 184, 0.36) !important;
+  filter: brightness(1.04);
+}
+
+section button[type="submit"]:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+/* ===== 7. INPUT FOCUS TRANSITIONS (CSR & CONTACT FORMS) ===== */
+#csr-sponsorship input,
+#csr-sponsorship select,
+#csr-sponsorship textarea,
+#contact input,
+#contact textarea {
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease !important;
+}
+
+#csr-sponsorship input:focus,
+#csr-sponsorship select:focus,
+#csr-sponsorship textarea:focus,
+#contact input:focus,
+#contact textarea:focus {
+  border-color: #2563eb !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.16) !important;
+  outline: none !important;
+}
+
+/* ===== 8. FOOTER LINK UNDERLINE POLISH ===== */
+.glf-footer-link {
+  position: relative;
+}
+
+.glf-footer-link::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background: linear-gradient(90deg, #f5b82e, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.24s ease;
+}
+
+.glf-footer-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ===== 9. ACCESSIBILITY: REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  .glf-reveal,
+  .glf-reveal.glf-from-left,
+  .glf-reveal.glf-from-right,
+  .glf-reveal.glf-from-scale,
+  .glf-reveal.glf-fade-only {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .glf-float-gentle,
+  #hero .hero-fade-up,
+  #navbar .nav-logo {
+    animation: none !important;
+  }
+
+  .glf-card-interactive:hover,
+  .glf-card-interactive:hover img,
+  .glf-back-to-top:hover {
+    transform: none !important;
+  }
+}

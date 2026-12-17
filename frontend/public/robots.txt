@@ -1,0 +1,27 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Authenticated / private areas — student, admin and BDM portals all sit
+# behind their own login (see App.js ProtectedRoute / AdminLayout / BdmLayout)
+Disallow: /student/
+Disallow: /admin/
+Disallow: /bdm/
+
+# Auth & registration flows — not content, and student/registration data
+# must never be indexed
+Disallow: /login
+Disallow: /signup
+Disallow: /student-login
+Disallow: /register
+Disallow: /exam-dashboard
+Disallow: /hallticket/
+
+# Transactional payment-status pages — no evergreen content, keyed by
+# one-time transaction ids
+Disallow: /payment-response
+Disallow: /payment-success
+Disallow: /payment-failure
+Disallow: /payment-callback
+
+Sitemap: https://www.givelaurelsfoundation.com/sitemap.xml

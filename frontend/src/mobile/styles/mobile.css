@@ -1,0 +1,422 @@
+/* Mobile design system — scoped entirely under .mobile-app so nothing here
+   can affect the existing website (App.css / admin.css). Every class in
+   this file is prefixed "mobile-" for the same reason: guaranteed zero
+   collision with existing class names.
+
+   Colors/fonts are pulled from the existing brand, not invented:
+   --primary-blue/--accent-gold/etc match frontend/src/App.css:8-23, and
+   the header gradient (#1a237e -> #283593) matches the gradient already
+   used site-wide (App.css) and frontend/public/manifest.json's
+   theme_color (#1a237e). */
+
+.mobile-app {
+  --mobile-primary: #1e3a8a;
+  --mobile-primary-dark: #0f172a;
+  --mobile-header-grad: linear-gradient(135deg, #1a237e, #283593);
+  --mobile-accent-gold: #f59e0b;
+  --mobile-accent-orange: #f97316;
+  --mobile-text: #1e293b;
+  --mobile-text-muted: #64748b;
+  --mobile-bg: #f8fafc;
+  --mobile-bg-white: #ffffff;
+  --mobile-border: #e2e8f0;
+  --mobile-success: #22c55e;
+  --mobile-success-bg: #ecfdf5;
+  --mobile-error: #dc2626;
+  --mobile-error-bg: #fef2f2;
+  --mobile-warning: #f59e0b;
+  --mobile-warning-bg: #fffbeb;
+  --mobile-shadow-sm: 0 2px 12px rgba(15, 23, 42, 0.05);
+  --mobile-shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
+  --mobile-shadow-lg: 0 20px 40px -8px rgba(15, 23, 42, 0.16);
+
+  --mobile-space-1: 4px;
+  --mobile-space-2: 8px;
+  --mobile-space-3: 12px;
+  --mobile-space-4: 16px;
+  --mobile-space-5: 20px;
+  --mobile-space-6: 24px;
+  --mobile-space-8: 32px;
+
+  --mobile-radius-sm: 8px;
+  --mobile-radius-md: 12px;
+  --mobile-radius-lg: 16px;
+  --mobile-radius-pill: 999px;
+
+  --mobile-header-h: 56px;
+  --mobile-nav-h: 60px;
+  --mobile-touch-min: 48px;
+
+  --mobile-z-header: 100;
+  --mobile-z-nav: 100;
+  --mobile-z-modal-overlay: 200;
+  --mobile-z-modal: 201;
+
+  font-family: 'Plus Jakarta Sans', 'Inter', 'Poppins', sans-serif;
+  color: var(--mobile-text);
+  background: var(--mobile-bg);
+  min-height: 100vh;
+  /* Respect Android status bar / gesture nav safe areas everywhere. */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-sizing: border-box;
+}
+
+.mobile-app *,
+.mobile-app *::before,
+.mobile-app *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Typography ---------- */
+.mobile-text-screen-title { font-size: 20px; font-weight: 700; line-height: 1.3; color: var(--mobile-text); margin: 0; }
+.mobile-text-section-title { font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--mobile-text); margin: 0; }
+.mobile-text-body { font-size: 14px; font-weight: 400; line-height: 1.5; color: var(--mobile-text); margin: 0; }
+.mobile-text-caption { font-size: 12px; font-weight: 400; line-height: 1.4; color: var(--mobile-text-muted); margin: 0; }
+.mobile-text-button { font-size: 15px; font-weight: 600; line-height: 1; }
+.mobile-text-error { font-size: 13px; font-weight: 500; color: var(--mobile-error); margin: 0; }
+.mobile-text-success { font-size: 13px; font-weight: 500; color: var(--mobile-success); margin: 0; }
+
+/* ---------- Layout shell ---------- */
+.mobile-screen {
+  min-height: 100vh;
+  padding-top: calc(var(--mobile-header-h) + env(safe-area-inset-top));
+  padding-bottom: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom) + var(--mobile-space-4));
+  background: var(--mobile-bg);
+}
+
+.mobile-screen--no-nav {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.mobile-content {
+  padding: var(--mobile-space-4);
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* ---------- Header ---------- */
+.mobile-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--mobile-header-h) + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
+  background: var(--mobile-header-grad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: var(--mobile-space-2);
+  padding-right: var(--mobile-space-2);
+  z-index: var(--mobile-z-header);
+  box-shadow: var(--mobile-shadow-sm);
+}
+
+.mobile-header-side {
+  display: flex;
+  align-items: center;
+  min-width: var(--mobile-touch-min);
+}
+
+.mobile-header-icon-btn {
+  width: var(--mobile-touch-min);
+  height: var(--mobile-touch-min);
+  min-width: var(--mobile-touch-min);
+  min-height: var(--mobile-touch-min);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: var(--mobile-radius-pill);
+}
+
+.mobile-header-icon-btn:active {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.mobile-header-title {
+  flex: 1;
+  text-align: center;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 var(--mobile-space-2);
+}
+
+.mobile-header-logo {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* ---------- Bottom navigation ---------- */
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--mobile-bg-white);
+  border-top: 1px solid var(--mobile-border);
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  z-index: var(--mobile-z-nav);
+  box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.06);
+}
+
+.mobile-bottom-nav-item {
+  flex: 1;
+  min-width: var(--mobile-touch-min);
+  min-height: var(--mobile-touch-min);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: transparent;
+  border: none;
+  color: var(--mobile-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: var(--mobile-space-1);
+  position: relative;
+}
+
+.mobile-bottom-nav-item svg,
+.mobile-bottom-nav-item .mobile-nav-icon {
+  font-size: 20px;
+}
+
+.mobile-bottom-nav-item--active {
+  color: var(--mobile-primary);
+}
+
+.mobile-bottom-nav-item--locked {
+  opacity: 0.45;
+}
+
+.mobile-nav-lock-dot {
+  position: absolute;
+  top: 4px;
+  right: calc(50% - 16px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mobile-text-muted);
+}
+
+/* ---------- Card ---------- */
+.mobile-card {
+  background: var(--mobile-bg-white);
+  border-radius: var(--mobile-radius-md);
+  box-shadow: var(--mobile-shadow-sm);
+  padding: var(--mobile-space-4);
+  margin-bottom: var(--mobile-space-4);
+}
+
+.mobile-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--mobile-space-3);
+}
+
+/* ---------- Button ---------- */
+.mobile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mobile-space-2);
+  width: 100%;
+  min-height: var(--mobile-touch-min);
+  padding: 0 var(--mobile-space-5);
+  border-radius: var(--mobile-radius-md);
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.mobile-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mobile-btn--primary { background: var(--mobile-header-grad); color: #ffffff; }
+.mobile-btn--secondary { background: var(--mobile-bg-white); color: var(--mobile-primary); border: 1.5px solid var(--mobile-primary); }
+.mobile-btn--danger { background: var(--mobile-error); color: #ffffff; }
+.mobile-btn--ghost { background: transparent; color: var(--mobile-primary); }
+
+/* ---------- Input / Select ---------- */
+.mobile-field { margin-bottom: var(--mobile-space-4); }
+
+.mobile-field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mobile-text);
+  margin-bottom: var(--mobile-space-2);
+}
+
+.mobile-input,
+.mobile-select {
+  width: 100%;
+  min-height: var(--mobile-touch-min);
+  padding: 0 var(--mobile-space-4);
+  font-size: 16px; /* >=16px prevents iOS/Android WebView auto-zoom on focus */
+  color: var(--mobile-text);
+  background: var(--mobile-bg-white);
+  border: 1.5px solid var(--mobile-border);
+  border-radius: var(--mobile-radius-md);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.mobile-input:focus,
+.mobile-select:focus {
+  outline: none;
+  border-color: var(--mobile-primary);
+}
+
+.mobile-input--error,
+.mobile-select--error {
+  border-color: var(--mobile-error);
+}
+
+/* Sign-Up/profile fields shown read-only on the registration form —
+   same intent as the desktop .locked-field style in Register.js. */
+.mobile-input--locked,
+.mobile-select--locked {
+  background: var(--mobile-bg-subtle, #f1f5f9);
+  color: var(--mobile-text-muted, #64748b);
+  border-color: var(--mobile-border);
+}
+
+/* ---------- Loader ---------- */
+.mobile-loader-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mobile-space-3);
+  padding: var(--mobile-space-8) var(--mobile-space-4);
+}
+
+.mobile-spinner {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid var(--mobile-border);
+  border-top-color: var(--mobile-primary);
+  animation: mobile-spin 0.8s linear infinite;
+}
+
+@keyframes mobile-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Empty / Error state ---------- */
+.mobile-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--mobile-space-3);
+  padding: var(--mobile-space-8) var(--mobile-space-4);
+}
+
+.mobile-state-icon { font-size: 40px; opacity: 0.6; }
+
+/* ---------- Status badge ---------- */
+.mobile-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mobile-space-1);
+  padding: var(--mobile-space-1) var(--mobile-space-3);
+  border-radius: var(--mobile-radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mobile-badge--success { background: var(--mobile-success-bg); color: var(--mobile-success); }
+.mobile-badge--error { background: var(--mobile-error-bg); color: var(--mobile-error); }
+.mobile-badge--warning { background: var(--mobile-warning-bg); color: #b45309; }
+.mobile-badge--neutral { background: var(--mobile-border); color: var(--mobile-text-muted); }
+
+/* ---------- File upload / Document card ---------- */
+.mobile-upload {
+  border: 1.5px dashed var(--mobile-border);
+  border-radius: var(--mobile-radius-md);
+  padding: var(--mobile-space-5);
+  text-align: center;
+  background: var(--mobile-bg-white);
+}
+
+.mobile-doc-card {
+  display: flex;
+  align-items: center;
+  gap: var(--mobile-space-3);
+  background: var(--mobile-bg-white);
+  border: 1px solid var(--mobile-border);
+  border-radius: var(--mobile-radius-md);
+  padding: var(--mobile-space-3);
+  margin-bottom: var(--mobile-space-3);
+}
+
+.mobile-doc-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--mobile-radius-sm);
+  object-fit: cover;
+  background: var(--mobile-bg);
+  flex-shrink: 0;
+}
+
+/* ---------- Modal (bottom sheet) ---------- */
+.mobile-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  z-index: var(--mobile-z-modal-overlay);
+  display: flex;
+  align-items: flex-end;
+}
+
+.mobile-modal-sheet {
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--mobile-bg-white);
+  border-radius: var(--mobile-radius-lg) var(--mobile-radius-lg) 0 0;
+  padding: var(--mobile-space-5);
+  padding-bottom: calc(var(--mobile-space-6) + env(safe-area-inset-bottom));
+  z-index: var(--mobile-z-modal);
+  box-shadow: var(--mobile-shadow-lg);
+}
+
+.mobile-modal-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: var(--mobile-radius-pill);
+  background: var(--mobile-border);
+  margin: 0 auto var(--mobile-space-4);
+}
+
+/* ---------- Responsive floor: smallest supported Android widths ---------- */
+@media (max-width: 360px) {
+  .mobile-content { padding: var(--mobile-space-3); }
+  .mobile-text-screen-title { font-size: 18px; }
+}

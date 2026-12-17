@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Secrets — never commit. Backend env holds Supabase service-role key,
+# Easebuzz salt, MSG91 auth key, JWT secret.
+backend/.env
+frontend/.env
+frontend/.env.production
+*.env.local
+
+# Local environment files (keep example templates)
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Builds
+frontend/build/
+
+# Legacy code parked during the rebuild (not part of the app)
+frontend/_deprecated/
+
+# Full-resolution image originals (kept locally; optimized copies are served)
+frontend/images-original/
+
+# Supabase CLI's own local cache (auto-regenerated per CLI run)
+supabase/.temp/
+
+# Misc
+*.log
+.DS_Store
+*.zip
+*.code-workspace
