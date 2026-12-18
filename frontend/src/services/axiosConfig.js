@@ -29,18 +29,16 @@ const isLocalHostname = (hostname) =>
 const isNative = () => Capacitor.isNativePlatform();
 
 export const getBaseUrl = () => {
-  if (process.env.REACT_APP_API_URL) {
-    return process.env.REACT_APP_API_URL;
-  }
-
   const hostname = window.location.hostname;
 
+  // Native app, or local development -> use the configured API URL
+  // (REACT_APP_API_URL), never window.location.origin.
   if (isNative() || isLocalHostname(hostname)) {
-    return "http://localhost:8080/api";
+    return process.env.REACT_APP_API_URL || "http://localhost:8080/api";
   }
 
-  // Fallback when REACT_APP_API_URL is not set on a deployed domain:
-  // assume backend is served from the same origin under /api.
+  // Any deployed domain (vercel.app preview or the custom domain):
+  // the backend is served from the SAME origin under /api.
   return `${window.location.origin}/api`;
 };
 
